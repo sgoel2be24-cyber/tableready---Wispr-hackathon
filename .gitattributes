@@ -1,0 +1,2 @@
+# Preserve fixture bytes and intentional whitespace used by readiness checks.
+public/fixtures/*.csv -text -whitespace

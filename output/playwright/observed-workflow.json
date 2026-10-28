@@ -1,0 +1,40 @@
+{
+  "automationWorkflowMs": 4288,
+  "observedAt": "2026-10-28T07:11:36.776Z",
+  "baseURL": "https://tableready-codes-projects-48d92751.vercel.app",
+  "lastEngineScanMs": 23.200000002980232,
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5",
+    "memoryGiB": 16,
+    "node": "v26.8.2"
+  },
+  "timingNote": "One observed automated browser run, including screenshots and accessibility checks; not a human task-time measurement.",
+  "sourceRecords": 5002,
+  "included": 4995,
+  "total": "101205.5899999999995181",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/assets/index-DtEvluO5.js"
+    },
+    {
+      "method": "GET",
+      "url": "/assets/index-DQB7UJZ7.css"
+    },
+    {
+      "method": "GET",
+      "url": "/assets/worker-BpoaHT71.js"
+    },
+    {
+      "method": "GET",
+      "url": "/fixtures/online-retail-demo.csv"
+    }
+  ],
+  "pageErrors": []
+}

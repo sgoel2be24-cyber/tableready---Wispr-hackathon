@@ -1,0 +1,75 @@
+{
+  "verified_at": "2026-10-28T07:11:36.776Z",
+  "public_url": "https://tableready-codes-projects-48d92751.vercel.app",
+  "deployment_id": "dpl_EQPWFdqRdTFAy5JvtrHUXBiet85x",
+  "project_id": "prj_yPlO8U9Ix4dNl5jtwGm03vRSEVQo",
+  "target": "staging",
+  "readback_state": "READY",
+  "public_access": "alias-protection-override on the public staging alias only",
+  "engine_tests": {
+    "passed": 20
+  },
+  "hosted_browser_stats": {
+    "startTime": "2026-10-28T07:11:31.988Z",
+    "duration": 11092.964999999998,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "observed_run": {
+    "automationWorkflowMs": 4288,
+    "observedAt": "2026-10-28T07:11:36.776Z",
+    "baseURL": "https://tableready-codes-projects-48d92751.vercel.app",
+    "lastEngineScanMs": 23.200000002980232,
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "cpu": "Apple M5",
+      "memoryGiB": 16,
+      "node": "v26.8.2"
+    },
+    "timingNote": "One observed automated browser run, including screenshots and accessibility checks; not a human task-time measurement.",
+    "sourceRecords": 5002,
+    "included": 4995,
+    "total": "101205.5899999999995181",
+    "pageErrors": []
+  },
+  "source_sha256": {
+    "package.json": "c0ee92a7556ecb8914858202dc78999e1f3e4ff60300caea9e30c5a71ab3e392",
+    "package-lock.json": "5e34f346bc170b06b9e2b07fc73b313d761b8ece11ae8bb701e1acb605d1d08d",
+    "index.html": "697b19b80c829b5ebedfb77b2504de4b59ccd733d2df6812e65b2aad9d0a4ca3",
+    "tsconfig.json": "359abe519cc014a9d05441d06994f2673a51108110f01b3c15d31f55a63d89a0",
+    "vite.config.ts": "4c176a81060f72365d86a18a1f399fb37a00a80fb68dc8ffe38e60c5f2fa7cf3",
+    "vercel.json": "7149a642b1988275de3c9dfca7ba4c8ac4a4a61a31a1c5ced5665e9e279de8bc",
+    "src/App.tsx": "5886d861f054e67b1fc51b608b43149c00c9b9b344467b6256dc9ae77a77da28",
+    "src/client.ts": "b6dfac4d258b7f4b7d665754865744af8fb17812c75866536ebd3aa458163801",
+    "src/engine.ts": "26a40dfd2a91b51da9a447f99de6c08971948f746ed1470085598d9322f21bf4",
+    "src/export.ts": "778039524f0ac9e586e251036fab6c21cf1ee896ad4ac38549b9a0d183f5e4ec",
+    "src/main.tsx": "b8c1e566187ea5d53bf9b4c2f4cd8fc8193b4958afa219e57d39b76153f4fb20",
+    "src/session.ts": "cfc9587069cad506ae2c5d7841a3f094edd2247958df3e8908b790d9ac0b1521",
+    "src/styles.css": "d44133c8f9f3bd8ed034789f576302a64902e5399a1a7ed6abaff422ed2b7f9b",
+    "src/types.ts": "d09bec511462c6385fc23426b05956e5a050adad82b8ff79d96ebff217878746",
+    "src/worker.ts": "a5245731cb527f9de6c3827bb9875b75c352d8345c51f0fa9397e8e5f373692a",
+    "public/favicon.svg": "ec57147df1f988c0d008cee6b2788ed1e9f2d3e55bccb4441e214c8978b5810e",
+    "public/fixtures/fixture-manifest.json": "76d92987ff64393935f07e0681ce17b1e10b58fe7b7eb31d5c79c45622810111",
+    "public/fixtures/online-retail-demo.csv": "62e59ded0a86111a0a7fbe6b27aebe74c2aa894a9e8c5c656eff2d9f7f8ca534",
+    "public/fixtures/online-retail-reference.csv": "f9b30a5a3a5c3775237670b24f1838addee52025a55affcb3db1b658f00f91ee"
+  },
+  "local_build_sha256": {
+    "dist/assets/index-DQB7UJZ7.css": "ea7b4d07b292c96d16e662f3934060f869496979c88834552b450e2ded555ea5",
+    "dist/assets/index-DtEvluO5.js": "1075185cb7cf208d755c33eda8a6e14f20f670743d3d55f63a24b67ac7675208",
+    "dist/assets/worker-BpoaHT71.js": "f80f79d0f5195e64c84e8df9d450d4fe62b4cbde19065280f6b44c5e955ad07c",
+    "dist/favicon.svg": "ec57147df1f988c0d008cee6b2788ed1e9f2d3e55bccb4441e214c8978b5810e",
+    "dist/fixtures/fixture-manifest.json": "76d92987ff64393935f07e0681ce17b1e10b58fe7b7eb31d5c79c45622810111",
+    "dist/fixtures/online-retail-demo.csv": "62e59ded0a86111a0a7fbe6b27aebe74c2aa894a9e8c5c656eff2d9f7f8ca534",
+    "dist/fixtures/online-retail-reference.csv": "f9b30a5a3a5c3775237670b24f1838addee52025a55affcb3db1b658f00f91ee",
+    "dist/index.html": "a319041229596fa5c06f284293e46b30d5455190b4636cbd40338b5c64a681b9"
+  },
+  "bundle_sha256": "9e180ab7f7c3670aa6d112fc1020394256cb835f40354db5d1b095bca06ceab5",
+  "pending": [
+    "Genuine user Wispr dictation and recording",
+    "Human completion-time observation"
+  ],
+  "submission_performed": false
+}

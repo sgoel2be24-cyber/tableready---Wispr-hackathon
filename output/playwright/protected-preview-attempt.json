@@ -1,0 +1,191 @@
+{
+  "config": {
+    "argv": [
+      "/Users/Shikhar/.hermes/node/bin/node",
+      "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/node_modules/.bin/playwright",
+      "test",
+      "--grep",
+      "complete UCI workflow"
+    ],
+    "configFile": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/playwright.config.ts",
+    "rootDir": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser",
+        "snapshotDir": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://tableready-4g235wyul-codes-projects-48d92751.vercel.app",
+          "launchOptions": {
+            "args": [
+              "--disable-gpu"
+            ]
+          },
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 1080
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "output/playwright/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "workflow.spec.ts",
+      "file": "workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "complete UCI workflow, undo, reconciled ZIP and local-only file processing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7095,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'A cleaner table.' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'A cleaner table.' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'A cleaner table.' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'A cleaner table.' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'A cleaner table.' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'A cleaner table.' })\u001b[22m\n\n    at /Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser/workflow.spec.ts:47:73",
+                    "location": {
+                      "file": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser/workflow.spec.ts",
+                      "column": 73,
+                      "line": 47
+                    },
+                    "snippet": "  45 |   page.on(\"pageerror\", (e) => errors.push(e.message));\n  46 |   await page.goto(\"/\");\n> 47 |   await expect(\n     |                ^\n  48 |     page.getByRole(\"heading\", { name: \"A cleaner table.\" }),\n  49 |   ).toBeVisible();\n  50 |   await page.screenshot({"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser/workflow.spec.ts",
+                        "column": 73,
+                        "line": 47
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'A cleaner table.' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'A cleaner table.' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'A cleaner table.' })\u001b[22m\n\n\n  45 |   page.on(\"pageerror\", (e) => errors.push(e.message));\n  46 |   await page.goto(\"/\");\n> 47 |   await expect(\n     |                ^\n  48 |     page.getByRole(\"heading\", { name: \"A cleaner table.\" }),\n  49 |   ).toBeVisible();\n  50 |   await page.screenshot({\n    at /Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser/workflow.spec.ts:47:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-28T07:07:44.622Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/test-results/workflow-complete-UCI-work-5c846--local-only-file-processing/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/test-results/workflow-complete-UCI-work-5c846--local-only-file-processing/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/Shikhar/.superset/worktrees/WisprFlow Hackathon/olivine-chungkingosaurus-7bd77e4d/tests/browser/workflow.spec.ts",
+                    "column": 73,
+                    "line": 47
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c601ceb5ecfc8efa4a14-bbb02fb7bcacb6fc5225",
+          "file": "workflow.spec.ts",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-28T07:07:44.416Z",
+    "duration": 7510.182,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
