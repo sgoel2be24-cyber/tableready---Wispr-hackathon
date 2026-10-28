@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import { readFileSync } from "node:fs";
 import { unzipSync, strFromU8 } from "fflate";
@@ -7,6 +7,10 @@ import Papa from "papaparse";
 import Decimal from "decimal.js";
 import AxeBuilder from "@axe-core/playwright";
 Decimal.set({ precision: 120, rounding: Decimal.ROUND_HALF_UP });
+const artifacts = process.env.TEST_ARTIFACT_DIR || "output/playwright";
+test.beforeAll(async () => {
+  await mkdir(artifacts, { recursive: true });
+});
 
 async function example(page: Page) {
   if (!page.url().endsWith("/")) await page.goto("/");
@@ -48,14 +52,14 @@ test("complete UCI workflow, undo, reconciled ZIP and local-only file processing
     page.getByRole("heading", { name: "A cleaner table." }),
   ).toBeVisible();
   await page.screenshot({
-    path: "output/playwright/01-open-desktop.png",
+    path: `${artifacts}/01-open-desktop.png`,
     fullPage: true,
     timeout: 10000,
     animations: "disabled",
   });
   await example(page);
   await page.screenshot({
-    path: "output/playwright/02-review-before.png",
+    path: `${artifacts}/02-review-before.png`,
     fullPage: true,
   });
   const preTotal = await page.locator(".summary-total").textContent();
@@ -149,7 +153,7 @@ test("complete UCI workflow, undo, reconciled ZIP and local-only file processing
     .fill("Browser test note. Ordinary text; no executable instructions.");
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
-    path: "output/playwright/03-export-desktop.png",
+    path: `${artifacts}/03-export-desktop.png`,
     fullPage: true,
   });
   const downloading = page.waitForEvent("download");
@@ -198,9 +202,9 @@ test("complete UCI workflow, undo, reconciled ZIP and local-only file processing
         ),
     ),
   ).toEqual([]);
-  await download.saveAs("output/playwright/verified-example-bundle.zip");
+  await download.saveAs(`${artifacts}/verified-example-bundle.zip`);
   await writeFile(
-    "output/playwright/observed-workflow.json",
+    `${artifacts}/observed-workflow.json`,
     JSON.stringify(
       {
         automationWorkflowMs: Math.round(performance.now() - start),
@@ -343,7 +347,7 @@ test("mobile layout supports setup and review without viewport overflow", async 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.screenshot({
-    path: "output/playwright/04-open-mobile.png",
+    path: `${artifacts}/04-open-mobile.png`,
     fullPage: true,
   });
   expect(
@@ -353,7 +357,7 @@ test("mobile layout supports setup and review without viewport overflow", async 
   ).toBe(true);
   await example(page);
   await page.screenshot({
-    path: "output/playwright/05-review-mobile.png",
+    path: `${artifacts}/05-review-mobile.png`,
     fullPage: true,
   });
   expect(

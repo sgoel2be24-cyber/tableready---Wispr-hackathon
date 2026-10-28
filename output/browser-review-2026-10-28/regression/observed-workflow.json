@@ -1,0 +1,148 @@
+{
+  "automationWorkflowMs": 2277,
+  "observedAt": "2026-10-28T13:29:01.745Z",
+  "baseURL": "http://localhost:5173",
+  "lastEngineScanMs": 21.899999991059303,
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5",
+    "memoryGiB": 16,
+    "node": "v26.8.2"
+  },
+  "timingNote": "One observed automated browser run, including screenshots and accessibility checks; not a human task-time measurement.",
+  "sourceRecords": 5002,
+  "included": 4995,
+  "total": "101205.5899999999995181",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/@vite/client"
+    },
+    {
+      "method": "GET",
+      "url": "/src/main.tsx"
+    },
+    {
+      "method": "GET",
+      "url": "/@react-refresh"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react_jsx-dev-runtime.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react-dom_client.js"
+    },
+    {
+      "method": "GET",
+      "url": "/src/App.tsx"
+    },
+    {
+      "method": "GET",
+      "url": "/src/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/vite/dist/client/env.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/chunk-BNG2FCX3.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/chunk-PX6F3LHL.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/lucide-react.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/decimal__js.js"
+    },
+    {
+      "method": "GET",
+      "url": "/src/client.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/src/file-read.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/src/engine.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/src/types.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/papaparse.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/chunk-KV7XM4KR.js"
+    },
+    {
+      "method": "GET",
+      "url": "/src/worker.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/src/worker.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/vite/dist/client/env.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "/src/session.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/src/engine.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/src/export.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/papaparse.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/fflate.js"
+    },
+    {
+      "method": "GET",
+      "url": "/src/types.ts"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/decimal__js.js"
+    },
+    {
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/chunk-PX6F3LHL.js"
+    },
+    {
+      "method": "GET",
+      "url": "/fixtures/online-retail-demo.csv"
+    }
+  ],
+  "pageErrors": []
+}

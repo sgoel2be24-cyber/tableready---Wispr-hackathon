@@ -2856,6 +2856,53 @@ td {
   margin: 0;
   min-width: 0;
 }
+.opening-status,
+.mapping-guidance {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #edf1e6;
+  border: 1px solid #d6dfca;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  color: #526446;
+}
+.opening-status {
+  align-items: center;
+  justify-content: space-between;
+}
+.opening-status strong,
+.mapping-guidance strong {
+  font-size: 12px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.opening-status p,
+.mapping-guidance p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 5px;
+}
+.opening-status .secondary {
+  flex-shrink: 0;
+}
+.mapping-guidance {
+  margin-top: 18px;
+  margin-bottom: 0;
+  background: #f6f4e8;
+  border-color: #e5dfc8;
+  color: #70613e;
+}
+@media (max-width: 650px) {
+  .opening-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .opening-status .secondary {
+    width: 100%;
+  }
+}
 .editable-value:hover {
   text-decoration: underline;
   text-underline-offset: 3px;

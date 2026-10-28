@@ -1,0 +1,92 @@
+{
+  "verified_at": "2026-10-28T13:34:50.064434+00:00",
+  "review_base_commit": "738e69048492f4eb83b6a2250718a03994c944ee",
+  "deployment_id": "dpl_6fLbfwVy3p7v2mWYFPA3KQ38Wnu8",
+  "deployment_state_readback": "READY",
+  "target": "staging",
+  "public_url": "https://tableready-codes-projects-48d92751.vercel.app",
+  "alias_target_independently_readback": true,
+  "engine_tests": {
+    "passed": 20
+  },
+  "browser_tests": {
+    "regression": {
+      "startTime": "2026-10-28T13:28:56.064Z",
+      "duration": 9241.16,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "hosted": {
+      "startTime": "2026-10-28T13:30:20.830Z",
+      "duration": 18040.536,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "supplied_file": {
+    "name": "DSL-StrongPasswordData (1).csv",
+    "bytes": 4629134,
+    "source_records": 20400,
+    "columns": 34,
+    "sha256": "4a7086f601052e307eff24a4bc525c8d104662f8ba06da1ac8080e70a6d55789",
+    "required_sales_fields_missing": [
+      "date",
+      "quantity",
+      "unit price",
+      "country"
+    ],
+    "confirmation_disabled": true,
+    "scan_disabled": true,
+    "sales_totals_present": false,
+    "copied_to_repository_or_deployment": false,
+    "observed_requests_during_test": {
+      "same_origin_gets": 1,
+      "request_bodies": 0,
+      "foreign_origins": 0,
+      "runtime_errors": 0
+    }
+  },
+  "adversarial_sales_result": {
+    "included": 6,
+    "excluded": 1,
+    "net_sales": "3.45",
+    "return_count": 1,
+    "signed_return_value": "-0.10",
+    "independently_recalculated_with": "Python Decimal"
+  },
+  "source_sha256": {
+    "package.json": "c0ee92a7556ecb8914858202dc78999e1f3e4ff60300caea9e30c5a71ab3e392",
+    "package-lock.json": "5e34f346bc170b06b9e2b07fc73b313d761b8ece11ae8bb701e1acb605d1d08d",
+    "index.html": "697b19b80c829b5ebedfb77b2504de4b59ccd733d2df6812e65b2aad9d0a4ca3",
+    "tsconfig.json": "359abe519cc014a9d05441d06994f2673a51108110f01b3c15d31f55a63d89a0",
+    "vite.config.ts": "4c176a81060f72365d86a18a1f399fb37a00a80fb68dc8ffe38e60c5f2fa7cf3",
+    "vercel.json": "7149a642b1988275de3c9dfca7ba4c8ac4a4a61a31a1c5ced5665e9e279de8bc",
+    "src/App.tsx": "9bd9e724cb0c023865792670205c9c2bf36b655ad70a0551ab9b1121d5f01083",
+    "src/client.ts": "b6dfac4d258b7f4b7d665754865744af8fb17812c75866536ebd3aa458163801",
+    "src/engine.ts": "26a40dfd2a91b51da9a447f99de6c08971948f746ed1470085598d9322f21bf4",
+    "src/export.ts": "778039524f0ac9e586e251036fab6c21cf1ee896ad4ac38549b9a0d183f5e4ec",
+    "src/file-read.ts": "3e4c226233ddb043f68f104084f393fbaa64b669f43de4cd1c1f84da6b88a253",
+    "src/main.tsx": "b8c1e566187ea5d53bf9b4c2f4cd8fc8193b4958afa219e57d39b76153f4fb20",
+    "src/session.ts": "cfc9587069cad506ae2c5d7841a3f094edd2247958df3e8908b790d9ac0b1521",
+    "src/styles.css": "84f7c406b40a32c0f20d1982eeecebbe6fe231d5c6f5e4044050dc5c94a44c77",
+    "src/types.ts": "d09bec511462c6385fc23426b05956e5a050adad82b8ff79d96ebff217878746",
+    "src/worker.ts": "a5245731cb527f9de6c3827bb9875b75c352d8345c51f0fa9397e8e5f373692a",
+    "public/favicon.svg": "ec57147df1f988c0d008cee6b2788ed1e9f2d3e55bccb4441e214c8978b5810e",
+    "public/fixtures/fixture-manifest.json": "76d92987ff64393935f07e0681ce17b1e10b58fe7b7eb31d5c79c45622810111",
+    "public/fixtures/online-retail-demo.csv": "62e59ded0a86111a0a7fbe6b27aebe74c2aa894a9e8c5c656eff2d9f7f8ca534",
+    "public/fixtures/online-retail-reference.csv": "f9b30a5a3a5c3775237670b24f1838addee52025a55affcb3db1b658f00f91ee"
+  },
+  "evidence_bundle_sha256": {
+    "adversarial-evidence.zip": "d1ff9099aa4bee362296c86707cd544d3ff1752e7ea6ccc37cf8c1528327e2fb",
+    "first-regression-run/verified-example-bundle.zip": "80c290761755088f07c6e9a06b4e82b3cb9e6986fae438def4a0ea49eb38da99",
+    "hosted/verified-example-bundle.zip": "6b628fcd13522d7e911f49bdd4e8fa6b67a7ead891c288c9e382e6a1d07ec6ed",
+    "regression/verified-example-bundle.zip": "3765287170244ff16bface2a42a795ee17e78ab177eaeddf0931d89bbb25ad71"
+  },
+  "not_exercised": [
+    "Genuine Wispr speech recognition"
+  ]
+}

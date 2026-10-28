@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import Decimal from "decimal.js";
 import { WorkerClient } from "./client";
+import { readLocalCsv } from "./file-read";
 import { ATTRIBUTION, LIMITS } from "./engine";
 import {
   FIELDS,
@@ -104,6 +105,10 @@ function download(bytes: Uint8Array, filename: string) {
 export default function App() {
   const client = useRef<WorkerClient | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const openingOperation = useRef(0);
+  const openingController = useRef<AbortController | null>(null);
+  const [openingFile, setOpeningFile] = useState<string | null>(null);
+  const [slowRead, setSlowRead] = useState(false);
   const [stage, setStage] = useState<Stage>("open");
   const [loaded, setLoaded] = useState<Pick<
     Snapshot,
@@ -144,7 +149,11 @@ export default function App() {
 
   useEffect(() => {
     client.current = new WorkerClient();
-    return () => client.current?.destroy();
+    return () => {
+      openingOperation.current++;
+      openingController.current?.abort();
+      client.current?.destroy();
+    };
   }, []);
   useEffect(() => {
     const dirty = !!loaded && !exported;
@@ -219,24 +228,37 @@ export default function App() {
       setBusy(false);
     }
   }
-  async function loadFile(file: File, sample = false) {
-    await run(async () => {
-      if (!file.name.toLowerCase().endsWith(".csv"))
+  async function openDataset(
+    name: string,
+    read: (signal: AbortSignal) => Promise<ArrayBuffer>,
+    sample: boolean,
+    size?: number,
+  ) {
+    const operation = ++openingOperation.current;
+    const controller = new AbortController();
+    openingController.current = controller;
+    setBusy(true);
+    setError("");
+    setOpeningFile(name);
+    setSlowRead(false);
+    const timer = setTimeout(() => {
+      if (operation === openingOperation.current) setSlowRead(true);
+    }, 5000);
+    try {
+      if (!name.toLowerCase().endsWith(".csv"))
         throw new Error(
           "Choose a .csv file. For a workbook, save it as CSV UTF-8 first.",
         );
-      if (file.size > LIMITS.bytes)
+      if (size !== undefined && size > LIMITS.bytes)
         throw new Error(
           "This file exceeds 10 MB. Export a smaller CSV and try again.",
         );
+      const bytes = await read(controller.signal);
+      if (operation !== openingOperation.current) return;
       const result = await client.current!.call<
         Pick<Snapshot, "dataset" | "mapping">
-      >(
-        "load",
-        await file.arrayBuffer(),
-        file.name,
-        sample ? ATTRIBUTION : undefined,
-      );
+      >("load", bytes, name, sample ? ATTRIBUTION : undefined);
+      if (operation !== openingOperation.current) return;
       setLoaded(result);
       setMapping(result.mapping);
       setSnapshot(null);
@@ -254,36 +276,48 @@ export default function App() {
           : initialConventions,
       );
       setStage("setup");
-    });
-    if (fileInput.current) fileInput.current.value = "";
+    } catch (error) {
+      if (
+        operation === openingOperation.current &&
+        !(error instanceof DOMException && error.name === "AbortError")
+      )
+        setError(
+          error instanceof Error
+            ? error.message
+            : "The file could not be opened.",
+        );
+    } finally {
+      clearTimeout(timer);
+      if (operation === openingOperation.current) {
+        setBusy(false);
+        setOpeningFile(null);
+        setSlowRead(false);
+        openingController.current = null;
+        if (fileInput.current) fileInput.current.value = "";
+      }
+    }
+  }
+  async function loadFile(file: File) {
+    await openDataset(
+      file.name,
+      (signal) => readLocalCsv(file, signal),
+      false,
+      file.size,
+    );
   }
   async function loadExample() {
-    await run(async () => {
-      const response = await fetch("/fixtures/online-retail-demo.csv");
-      if (!response.ok)
-        throw new Error("The example could not be loaded. Please try again.");
-      const file = new File(
-        [await response.arrayBuffer()],
-        "online-retail-demo.csv",
-        { type: "text/csv" },
-      );
-      // Load in this request so errors remain visible and busy state stays accurate.
-      const result = await client.current!.call<
-        Pick<Snapshot, "dataset" | "mapping">
-      >("load", await file.arrayBuffer(), file.name, ATTRIBUTION);
-      setLoaded(result);
-      setMapping(result.mapping);
-      setConventions({
-        currency: "GBP",
-        dateOrder: "dmy",
-        numbers: "dot",
-        confirmed: false,
-      });
-      setSnapshot(null);
-      setExported(false);
-      setPage(0);
-      setStage("setup");
-    });
+    await openDataset(
+      "online-retail-demo.csv",
+      async (signal) => {
+        const response = await fetch("/fixtures/online-retail-demo.csv", {
+          signal,
+        });
+        if (!response.ok)
+          throw new Error("The example could not be loaded. Please try again.");
+        return response.arrayBuffer();
+      },
+      true,
+    );
   }
   async function startReview() {
     await run(async () => {
@@ -295,11 +329,9 @@ export default function App() {
       setSnapshot(result);
       setStage("review");
       setGroup(
-        result.analysis.issues.some((i) => i.kind === "format")
-          ? "format"
-          : result.analysis.issues.some((i) => inGroup(i, "critical"))
-            ? "critical"
-            : "duplicate",
+        GROUPS.find((g) =>
+          result.analysis.issues.some((i) => !i.reviewed && inGroup(i, g.id)),
+        )?.id ?? "format",
       );
       setPage(0);
       setSelected(new Set());
@@ -341,6 +373,12 @@ export default function App() {
     });
   }
   function reset() {
+    openingOperation.current++;
+    openingController.current?.abort();
+    openingController.current = null;
+    setOpeningFile(null);
+    setSlowRead(false);
+    setBusy(false);
     client.current?.destroy();
     client.current = new WorkerClient();
     setStage("open");
@@ -357,6 +395,13 @@ export default function App() {
     setReviewed(false);
     setExcludedOnly(false);
     setReason("");
+  }
+  function cancelOpening() {
+    reset();
+    setNotice("File opening cancelled. Choose a local CSV or try the example.");
+  }
+  function verifyResult() {
+    if (snapshot?.analysis.ready) setStage("export");
   }
   function editMappedValue(row: RowView, column: number) {
     const field = FIELDS.find((f) => mapping[f] === column)!;
@@ -391,6 +436,17 @@ export default function App() {
   const selectedIssues = visibleIssues.filter((i) => selected.has(i.id));
   const selectedRecords = [...new Set(selectedIssues.map((i) => i.record))];
   const ready = analysis?.ready;
+  const missingMappings = FIELDS.filter(
+    (f) => f !== "invoice" && mapping[f] === null,
+  );
+  const chosenColumns = Object.values(mapping).filter((col) => col !== null);
+  const conflictingMappings =
+    new Set(chosenColumns).size !== chosenColumns.length;
+  const mappingReady = missingMappings.length === 0 && !conflictingMappings;
+  const conventionsReady =
+    !!conventions.dateOrder &&
+    !!conventions.numbers &&
+    /^[A-Z]{3}$/.test(conventions.currency);
   const step =
     stage === "open" || stage === "setup" ? 0 : stage === "review" ? 1 : 2;
 
@@ -424,7 +480,9 @@ export default function App() {
                     ? loaded
                       ? setConfirmReset(true)
                       : setStage("open")
-                    : setStage(i === 1 ? "review" : "export")
+                    : i === 1
+                      ? setStage("review")
+                      : verifyResult()
                 }
               >
                 <span className="step-number">
@@ -474,6 +532,21 @@ export default function App() {
           </span>
         </header>
         <main aria-busy={busy}>
+          {openingFile && (
+            <div className="opening-status" role="status">
+              <div>
+                <strong>Opening {openingFile}</strong>
+                <p>
+                  {slowRead
+                    ? "Taking longer than usual. If the file is stored in a cloud folder, download it to this device first."
+                    : "Reading and checking the file locally in your browser."}
+                </p>
+              </div>
+              <button className="secondary" onClick={cancelOpening}>
+                Cancel opening <X size={15} />
+              </button>
+            </div>
+          )}
           <fieldset className="workflow-content" disabled={busy}>
             {error && (
               <div className="error-banner" role="alert">
@@ -726,15 +799,19 @@ export default function App() {
                           <select
                             aria-label={`${LABELS[f]} column`}
                             value={mapping[f] ?? ""}
-                            onChange={(e) =>
+                            onChange={(e) => {
                               setMapping({
                                 ...mapping,
                                 [f]:
                                   e.target.value === ""
                                     ? null
                                     : Number(e.target.value),
-                              })
-                            }
+                              });
+                              setConventions((current) => ({
+                                ...current,
+                                confirmed: false,
+                              }));
+                            }}
                           >
                             <option value="">
                               {f === "invoice"
@@ -752,6 +829,37 @@ export default function App() {
                       </label>
                     ))}
                   </div>
+                  {!mappingReady && (
+                    <div className="mapping-guidance" role="status">
+                      <TriangleAlert size={16} />
+                      <div>
+                        {missingMappings.length > 0 ? (
+                          <>
+                            <strong>
+                              Required sales fields need a column match:{" "}
+                              {missingMappings.map((f) => LABELS[f]).join(", ")}
+                              .
+                            </strong>
+                            <p>
+                              If this file does not contain these values, choose
+                              a sales export. Other datasets cannot support net
+                              sales by country.
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <strong>
+                              Each mapped field needs a different source column.
+                            </strong>
+                            <p>
+                              Choose unique columns before confirming the report
+                              setup.
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  )}
                   <p className="fine-print">
                     Identifiers stay as text, including leading zeros. Missing
                     customer IDs do not block this report.
@@ -837,6 +945,7 @@ export default function App() {
                   <label className="check-line">
                     <input
                       type="checkbox"
+                      disabled={!mappingReady || !conventionsReady}
                       checked={conventions.confirmed}
                       onChange={(e) =>
                         setConventions({
@@ -883,7 +992,9 @@ export default function App() {
                       busy ||
                       !conventions.confirmed ||
                       !conventions.dateOrder ||
-                      !conventions.numbers
+                      !conventions.numbers ||
+                      !mappingReady ||
+                      !conventionsReady
                     }
                     onClick={startReview}
                   >
@@ -1245,7 +1356,10 @@ export default function App() {
                                         }
                                       >
                                         <CheckCheck size={16} /> Apply{" "}
-                                        {num(selected.size)} corrections
+                                        {num(selected.size)}{" "}
+                                        {selected.size === 1
+                                          ? "correction"
+                                          : "corrections"}
                                       </button>
                                     ) : (
                                       <>
@@ -1279,7 +1393,10 @@ export default function App() {
                                           }
                                         >
                                           Exclude {num(selectedRecords.length)}{" "}
-                                          selected records
+                                          selected{" "}
+                                          {selectedRecords.length === 1
+                                            ? "record"
+                                            : "records"}
                                         </button>
                                       </>
                                     )}
@@ -1292,25 +1409,42 @@ export default function App() {
                               <span>
                                 <CircleCheck size={26} />
                               </span>
-                              <h3>This check is clear.</h3>
+                              <h3>
+                                {analysis.summary.included
+                                  ? "This check is clear."
+                                  : "No included records remain."}
+                              </h3>
                               <p>
-                                {group === "format"
-                                  ? "Mapped values use the confirmed formats. No automatic corrections were made."
-                                  : "There are no outstanding issues in this check."}
+                                {!analysis.summary.included
+                                  ? "At least one source record must remain included. Undo the last exclusion to continue."
+                                  : group === "format"
+                                    ? "Mapped values use the confirmed formats. No automatic corrections were made."
+                                    : "There are no outstanding issues in this check."}
                               </p>
                               <button
                                 className="text-button"
+                                disabled={
+                                  busy ||
+                                  (!analysis.summary.included &&
+                                    !snapshot.canUndo)
+                                }
                                 onClick={() => {
+                                  if (!analysis.summary.included) {
+                                    void undo();
+                                    return;
+                                  }
                                   const next = GROUPS.find((g) =>
                                     pending.some((i) => inGroup(i, g.id)),
                                   );
                                   if (next) switchGroup(next.id);
-                                  else setStage("export");
+                                  else verifyResult();
                                 }}
                               >
-                                {pending.length
-                                  ? "Go to the next check"
-                                  : "Verify the result"}{" "}
+                                {!analysis.summary.included
+                                  ? "Restore included records"
+                                  : pending.length
+                                    ? "Go to the next check"
+                                    : "Verify the result"}{" "}
                                 <ArrowRight size={14} />
                               </button>
                             </div>
@@ -1392,8 +1526,11 @@ export default function App() {
                         {recordSelection.size > 0 && (
                           <div className="decision-box">
                             <strong>
-                              {recordSelection.size} source records selected for
-                              explicit exclusion
+                              {recordSelection.size} source{" "}
+                              {recordSelection.size === 1
+                                ? "record"
+                                : "records"}{" "}
+                              selected for explicit exclusion
                             </strong>
                             <p>
                               These whole records will be removed from the
@@ -1420,7 +1557,10 @@ export default function App() {
                                   })
                                 }
                               >
-                                Exclude {recordSelection.size} source records
+                                Exclude {recordSelection.size} source{" "}
+                                {recordSelection.size === 1
+                                  ? "record"
+                                  : "records"}
                               </button>
                             </div>
                           </div>
@@ -1506,12 +1646,14 @@ export default function App() {
                           ? analysis.summary.excluded
                             ? "Ready with exclusions"
                             : "Ready for this calculation"
-                          : `${num(analysis.summary.unresolved)} records need review`}
+                          : !analysis.summary.included
+                            ? "No included records"
+                            : `${num(analysis.summary.unresolved)} records need review`}
                       </div>
                       <button
                         className="primary full"
                         disabled={!ready || busy}
-                        onClick={() => setStage("export")}
+                        onClick={verifyResult}
                       >
                         Verify & export <ArrowRight size={16} />
                       </button>
@@ -1539,7 +1681,7 @@ export default function App() {
               </>
             )}
 
-            {stage === "export" && snapshot && analysis && (
+            {stage === "export" && snapshot && analysis && ready && (
               <>
                 <div className="eyebrow">03 / VERIFY & EXPORT</div>
                 <div className="review-intro">
@@ -1825,6 +1967,8 @@ export default function App() {
         accept=".csv,text/csv"
         className="sr-only"
         aria-label="Open sales CSV"
+        disabled={busy || stage !== "open"}
+        tabIndex={-1}
         onChange={(e) => {
           if (e.target.files?.[0]) void loadFile(e.target.files[0]);
         }}

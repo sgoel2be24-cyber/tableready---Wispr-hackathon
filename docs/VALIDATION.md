@@ -1,5 +1,7 @@
 # Verification — 28 October 2026
 
+This records the original release verification. See [the later browser review](BROWSER-REVIEW-2026-10-28.md) for the current deployment, additional findings and fixes, and expanded test results.
+
 Public app: https://tableready-codes-projects-48d92751.vercel.app
 
 The final staging deployment is `dpl_EQPWFdqRdTFAy5JvtrHUXBiet85x` in the `tableready` Vercel project. Its state was independently read back as `READY`, and the public alias was checked to point to that deployment. Only that staging alias has a public protection override, so the app can be opened without a Vercel account. Other project deployment URLs retain their default protection.

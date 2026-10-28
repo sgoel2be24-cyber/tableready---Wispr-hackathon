@@ -2,6 +2,8 @@
 
 [Open the deployed app](https://tableready-codes-projects-48d92751.vercel.app) · Public staging alias on Vercel.
 
+[Latest browser review and fixes](docs/BROWSER-REVIEW-2026-10-28.md): 20 engine tests and 12 browser tests, including the supplied Downloads CSV and additional edge cases.
+
 Prepare one sales CSV for **net sales by country**, with explicit, reversible review decisions and a portable evidence bundle.
 
 The app is static React + TypeScript + Vite. CSV parsing, validation, decimal aggregation and ZIP creation run in a Web Worker. There is no application server, upload endpoint, account, database, analytics, runtime AI or API credential.
