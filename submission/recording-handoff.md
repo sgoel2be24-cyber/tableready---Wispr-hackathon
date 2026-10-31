@@ -1,5 +1,7 @@
 # Recording handoff for Shikhar
 
+Use [the final timed video script](video-script.md) for the exact 1:55 shot list, narration and copyable review reasons. This page remains the shorter background handoff.
+
 You are making the final demo video. The existing 82.92-second automated walkthrough is a product reference, not the final entry or evidence of Wispr use. The [official limit is two minutes](https://www.wemakedevs.org/wispr#submission); aim for 1:45–1:55 so the final title and ending fit.
 
 ## Before recording

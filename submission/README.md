@@ -4,6 +4,8 @@ Status: **written product materials complete; not submitted**. Shikhar will make
 
 Start with [the concise submission copy](submission-copy.md), [recording handoff](recording-handoff.md) and [final checklist](final-checklist.md). The longer [entry draft](entry-draft.md) remains supporting detail. The personal/Wispr paragraph awaits the participant's factual account.
 
+For recording, use [the exact 1:55 video script](video-script.md) and [narration-only text](video-narration.txt).
+
 The official [challenge](https://www.wemakedevs.org/wispr) and [schedule](https://www.wemakedevs.org/wispr/schedule) were checked on 31 October 2026. The listed deadline is **31 October 2026, 11:59 pm IST**. The [submission page](https://www.wemakedevs.org/wispr/submit) currently requires account sign-in; account-specific form fields have not been inspected. No entry has been sent.
 
 ## Required materials

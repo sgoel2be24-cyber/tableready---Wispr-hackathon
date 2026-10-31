@@ -1,0 +1,34 @@
+0:00–0:10
+
+I built TableReady to answer one question: can this sales CSV support net sales by country, and what needs review first?
+
+0:10–0:25
+
+Here’s a real documentation follow-up through Wispr.
+
+[Actually dictate this into the coding assistant through Wispr; keep the real audio.]
+Add a FAQ explaining what readiness verifies, what remains uncertain, and how the two example datasets differ.
+
+0:25–0:38
+
+This is a UCI retail sample with documented demonstration changes. I confirm the columns, pounds sterling, day-first dates, and decimal-point numbers before scanning.
+
+0:38–0:55
+
+Here, spaces would split a country group. I review the before and after, approve the formatting corrections, then undo and reapply. The original file stays unchanged.
+
+0:55–1:09
+
+I explicitly exclude five demo rows with unavailable or invalid values, rather than inventing facts. One is a return with an unavailable price.
+
+1:09–1:28
+
+I exclude only the two copies added to the demonstration. I retain the original repeat candidates with a recorded acknowledgement; their business legitimacy still needs source verification.
+
+1:28–1:43
+
+The reviewed total is one hundred and one thousand, two hundred and five pounds, fifty-nine pence. Returns still subtract, and exclusions remain visible alongside the result.
+
+1:43–1:55
+
+The ZIP contains the reviewed CSV, exclusions, country totals, and the change log. CSV processing stays in the browser, with the original file unchanged.
