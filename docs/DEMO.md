@@ -9,6 +9,8 @@
 
 Actual timing depends on the presenter; this is a storyboard, not a measured human completion claim.
 
+An automated, captioned product walkthrough was prepared on 31 October. See [the submission preparation package](../submission/README.md) for the WebM, measured duration, downloaded evidence and remaining personal/Wispr requirements. This recording does not replace genuine Wispr evidence.
+
 ## Wispr evidence
 
 Wispr Flow is installed on the development Mac. The product accepts OS-level dictation into its standard report-context textarea; it has no Wispr API integration. Automated tests only type ordinary notes and prove notes do not affect calculations. They are not evidence of genuine Wispr use.

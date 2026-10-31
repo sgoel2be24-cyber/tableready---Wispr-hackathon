@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-10-31T03:25:24.304Z",
+  "video": {
+    "duration": 82.92,
+    "videoWidth": 1440,
+    "videoHeight": 1000,
+    "error": null,
+    "readyState": 4
+  },
+  "errors": [],
+  "mobileOverflow": false,
+  "independentCalculation": {
+    "method": "Python standard-library csv, zipfile and Decimal; precision 120",
+    "included": 4995,
+    "excluded": 7,
+    "excludedSourceRecords": [25, 66, 104, 142, 182, 5001, 5002],
+    "exclusionReasonsPresent": true,
+    "returnCount": 71,
+    "signedReturnValue": "-1838.82999999999999576",
+    "netSales": "101205.58999999999951810",
+    "countryTotalsReconciled": 7,
+    "reportMatches": true,
+    "evidenceZipSha256": "05588bf9ad7794f5257bab6b77da1f8e5af5713ba1d33c97e68424a1c05a5863"
+  },
+  "visualReview": {
+    "sampledVideoFramesReviewed": true,
+    "returnsAndBaselineVisibleAfterScrollCorrection": true,
+    "packageDesktopAndMobileReviewed": true
+  }
+}

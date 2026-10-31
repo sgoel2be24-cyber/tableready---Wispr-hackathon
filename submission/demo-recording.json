@@ -1,0 +1,131 @@
+{
+  "recordedAt": "2026-10-31T03:25:08.671Z",
+  "baseURL": "https://tableready-codes-projects-48d92751.vercel.app",
+  "recordingMethod": "Playwright browser automation; caption overlay; no voiceover",
+  "genuineWisprEvidence": false,
+  "durationSeconds": 82.92,
+  "bytes": 11116127,
+  "sha256": "21f2e120019a65d2d2727189c20377a699e7e9d869691957b59c11741c14ece8",
+  "pageErrors": [],
+  "checkedSourceHash": "62e59ded0a86111a0a7fbe6b27aebe74c2aa894a9e8c5c656eff2d9f7f8ca534",
+  "checkedResult": {
+    "included": 4995,
+    "excluded": 7,
+    "unresolved": 0,
+    "calculable": 4995,
+    "returnCount": 71,
+    "returnValue": "-1838.82999999999999576",
+    "total": "101205.5899999999995181",
+    "countries": [
+      {
+        "country": "United Kingdom",
+        "records": 4832,
+        "total": "97187.17999999999953538"
+      },
+      {
+        "country": "Norway",
+        "records": 73,
+        "total": "1919.13999999999999472"
+      },
+      {
+        "country": "France",
+        "records": 20,
+        "total": "855.86"
+      },
+      {
+        "country": "EIRE",
+        "records": 24,
+        "total": "570.3799999999999862"
+      },
+      {
+        "country": "Australia",
+        "records": 14,
+        "total": "358.25"
+      },
+      {
+        "country": "Netherlands",
+        "records": 2,
+        "total": "192.6"
+      },
+      {
+        "country": "Germany",
+        "records": 30,
+        "total": "122.1800000000000018"
+      }
+    ],
+    "startDate": "2010-12-01",
+    "endDate": "2010-12-02"
+  },
+  "scenes": [
+    {
+      "atSeconds": 0.49437812499999995,
+      "title": "Can this sales export support net sales by country?",
+      "detail": "Open → Review → Export. Your file is processed locally in the browser."
+    },
+    {
+      "atSeconds": 7.1764096660000005,
+      "title": "Start with a disclosed real-world sample",
+      "detail": "First 5,000 UCI Online Retail records, plus documented demonstration changes. CC BY 4.0."
+    },
+    {
+      "atSeconds": 12.727711,
+      "title": "Confirm the interpretation before scanning",
+      "detail": "Date, quantity, unit price and country. One declared currency; explicit date and number conventions."
+    },
+    {
+      "atSeconds": 18.391309915999997,
+      "title": "See counts and evidence, not a confidence percentage",
+      "detail": "The checks distinguish required-value problems, formatting, duplicate candidates and warnings."
+    },
+    {
+      "atSeconds": 23.9254505,
+      "title": "Every proposed correction has a before and after",
+      "detail": "For example: surrounding whitespace would split a country group. Select changes before applying them."
+    },
+    {
+      "atSeconds": 29.588765541,
+      "title": "Approve the 12 disclosed formatting corrections",
+      "detail": "Original source records remain unchanged. Approved decisions form the working table."
+    },
+    {
+      "atSeconds": 33.195891458,
+      "title": "Undo restores the preceding review state",
+      "detail": "Checks and totals are recalculated after every decision."
+    },
+    {
+      "atSeconds": 37.438680790999996,
+      "title": "Unavailable critical facts are not invented",
+      "detail": "Explicitly exclude these five demo records with a reason. One is a return whose price is unavailable."
+    },
+    {
+      "atSeconds": 44.404515165999996,
+      "title": "Duplicate candidates stay until the analyst decides",
+      "detail": "Exclude only the two appended copies: stable source records 5001 and 5002."
+    },
+    {
+      "atSeconds": 51.03800225,
+      "title": "Retain the original repeated lines for this demonstration",
+      "detail": "An analyst must verify their own source. Acknowledgement keeps the records; it does not certify their truth."
+    },
+    {
+      "atSeconds": 57.19029608299999,
+      "title": "Ready with exclusions: £101,205.59 net sales",
+      "detail": "4,995 included · 7 explicitly excluded · 0 unresolved. Decimal quantity × unit price, including signed returns."
+    },
+    {
+      "atSeconds": 64.702933625,
+      "title": "Returns remain signed; incomplete baselines are labelled",
+      "detail": "71 included returns contribute −£1,838.83. Original calculable coverage: 4,997 of 5,002 records."
+    },
+    {
+      "atSeconds": 71.22078175,
+      "title": "Take the reviewed data and the evidence together",
+      "detail": "ZIP: reviewed CSV, exclusions, exact country totals, change log, source-record map and readiness report."
+    },
+    {
+      "atSeconds": 76.3517025,
+      "title": "TableReady — considered decisions, with a paper trail",
+      "detail": "Try the public example yourself. This product recording is separate from genuine Wispr usage evidence."
+    }
+  ]
+}

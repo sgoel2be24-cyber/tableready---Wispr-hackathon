@@ -86,3 +86,5 @@ Reference: 5,000 records, 72 returns, exact subtotal `102189.23999999999951810` 
 `npm run build` produces `dist/`. `vercel.json` sets static hosting and security headers. No environment variables are required. The CSP allows only same-origin application resources; the app has no telemetry or external font requests. Hosting still receives normal requests for static assets and the public example file, never the analyst's uploaded CSV.
 
 See `docs/DEMO.md` for the two-minute walkthrough and honest Wispr evidence status, and `docs/LEARNING.md` for architecture and verification lessons. Measured timings are observations from the development machine and automation, not claims about human time savings or financial impact.
+
+[Submission preparation](submission/README.md) contains the entry draft and captioned product walkthrough. Genuine Wispr evidence and personal workflow context remain required; the entry has not been submitted.
