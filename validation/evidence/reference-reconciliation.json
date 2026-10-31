@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-10-31T11:42:09.030175+00:00",
+  "method": "Python standard-library csv and Decimal, precision 120; no TableReady engine imports",
+  "sourceSha256": "f9b30a5a3a5c3775237670b24f1838addee52025a55affcb3db1b658f00f91ee",
+  "bundleSha256": "6cfe7fe7f7460502e2129630f9afbddc1965cb28df946c536d730f8931b281fd",
+  "allSourceValuesAndColumnOrderPreserved": true,
+  "sourceRecordMappingPreserved": true,
+  "included": 5000,
+  "excluded": 0,
+  "returnCount": 72,
+  "total": "102189.23999999999951810",
+  "totalDisplayed": "102189.24",
+  "countryTotalsReconciled": 7,
+  "warningAcknowledgements": 153,
+  "businessLegitimacyOfRepeatedLinesVerified": false,
+  "automaticSourceAttribution": null,
+  "sourceCitationInExportNotes": true,
+  "numericalReconciliation": "pass",
+  "humanUsabilityValidation": "not performed"
+}

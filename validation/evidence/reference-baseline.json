@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-10-31T11:42:09.016883+00:00",
+  "method": "Python standard-library csv and Decimal, precision 120; no TableReady engine imports",
+  "input": "public/fixtures/online-retail-reference.csv",
+  "sha256": "f9b30a5a3a5c3775237670b24f1838addee52025a55affcb3db1b658f00f91ee",
+  "source": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "citation": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33.",
+  "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "selection": "First 5,000 data records in worksheet order (Excel rows 2 through 5001). No filtering or sampling. Dates serialized to equivalent ISO timestamps. Other cell values retained as source strings.",
+  "grain": "Source transaction line; invoice number alone is not a line key",
+  "policy": "Retain all source rows and values for numerical reconciliation. Duplicate legitimacy is unverified.",
+  "currency": "GBP; sterling per UCI variable definition, declared explicitly in the app",
+  "records": 5000,
+  "columns": [
+    "InvoiceNo",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice",
+    "CustomerID",
+    "Country"
+  ],
+  "period": {
+    "start": "2010-12-01",
+    "end": "2010-12-02"
+  },
+  "missingRequiredByColumn": {
+    "InvoiceDate": 0,
+    "Quantity": 0,
+    "UnitPrice": 0,
+    "Country": 0
+  },
+  "missingCustomerIds": 1205,
+  "zeroPrices": 12,
+  "duplicateGroups": 74,
+  "duplicateCandidateRecords": 153,
+  "excessRepeatedRows": 79,
+  "returnCount": 72,
+  "returnValue": "-1866.32999999999999576",
+  "returnValueDisplayed": "-1866.33",
+  "total": "102189.23999999999951810",
+  "totalDisplayed": "102189.24",
+  "countries": {
+    "Australia": {
+      "records": 14,
+      "total": "358.25"
+    },
+    "EIRE": {
+      "records": 24,
+      "total": "570.3799999999999862"
+    },
+    "France": {
+      "records": 20,
+      "total": "855.86"
+    },
+    "Germany": {
+      "records": 30,
+      "total": "122.1800000000000018"
+    },
+    "Netherlands": {
+      "records": 2,
+      "total": "192.60"
+    },
+    "Norway": {
+      "records": 73,
+      "total": "1919.13999999999999472"
+    },
+    "United Kingdom": {
+      "records": 4837,
+      "total": "98170.82999999999953538"
+    }
+  },
+  "humanTaskTimeMeasured": false
+}

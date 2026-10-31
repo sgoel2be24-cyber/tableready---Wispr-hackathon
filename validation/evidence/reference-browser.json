@@ -1,0 +1,92 @@
+{
+  "observedAt": "2026-10-31T11:42:09.034Z",
+  "baseURL": "https://tableready-codes-projects-48d92751.vercel.app",
+  "sourceSha256": "f9b30a5a3a5c3775237670b24f1838addee52025a55affcb3db1b658f00f91ee",
+  "initialMetrics": [
+    "SOURCE RECORDS5,0008 columns · GBP",
+    "INCLUDED5,0005,000 currently calculable",
+    "NEED YOUR REVIEW1530 blocking · 153 warning",
+    "EXPLICITLY EXCLUDED0Every exclusion has a reason"
+  ],
+  "status": "Ready",
+  "summary": {
+    "included": 5000,
+    "excluded": 0,
+    "unresolved": 0,
+    "calculable": 5000,
+    "returnCount": 72,
+    "returnValue": "-1866.32999999999999576",
+    "total": "102189.2399999999995181",
+    "countries": [
+      {
+        "country": "United Kingdom",
+        "records": 4837,
+        "total": "98170.82999999999953538"
+      },
+      {
+        "country": "Norway",
+        "records": 73,
+        "total": "1919.13999999999999472"
+      },
+      {
+        "country": "France",
+        "records": 20,
+        "total": "855.86"
+      },
+      {
+        "country": "EIRE",
+        "records": 24,
+        "total": "570.3799999999999862"
+      },
+      {
+        "country": "Australia",
+        "records": 14,
+        "total": "358.25"
+      },
+      {
+        "country": "Netherlands",
+        "records": 2,
+        "total": "192.6"
+      },
+      {
+        "country": "Germany",
+        "records": 30,
+        "total": "122.1800000000000018"
+      }
+    ],
+    "startDate": "2010-12-01",
+    "endDate": "2010-12-02"
+  },
+  "reviewedWarnings": 153,
+  "observedEngineScanMs": 29.5,
+  "automationElapsedMs": 1721,
+  "timingMeaning": "One automated browser run, including static network loads and screenshots. Not human task time or a savings comparison.",
+  "pageErrors": [],
+  "requests": [
+    {
+      "origin": "https://tableready-codes-projects-48d92751.vercel.app",
+      "path": "/",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "origin": "https://tableready-codes-projects-48d92751.vercel.app",
+      "path": "/assets/index-VUHqfH5F.js",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "origin": "https://tableready-codes-projects-48d92751.vercel.app",
+      "path": "/assets/index-CG_-8L7I.css",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "origin": "https://tableready-codes-projects-48d92751.vercel.app",
+      "path": "/assets/worker-BpoaHT71.js",
+      "method": "GET",
+      "hasBody": false
+    }
+  ],
+  "humanUsabilityValidation": "not performed"
+}

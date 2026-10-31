@@ -1,0 +1,21 @@
+{
+  "purpose": "Evaluate usefulness of TableReady for a participant's sales-report workflow",
+  "technicalReferenceCheck": "See evidence/reference-reconciliation.json",
+  "participantBrief": "participant-task.md",
+  "facilitatorGuide": "facilitator-guide.md",
+  "humanSessions": [],
+  "humanValidationStatus": "Awaiting tester selection and actual observations",
+  "customerExportTested": false,
+  "humanTimeSavingsMeasured": false,
+  "permissionToContactOthers": false,
+  "claimsAllowedNow": [
+    "Report only checks actually recorded in the technical evidence",
+    "A usability pilot is prepared"
+  ],
+  "claimsNotEstablished": [
+    "Independent analyst usability",
+    "Preference over an existing workflow",
+    "Time savings, demand or willingness to pay",
+    "Business legitimacy of repeated source transactions"
+  ]
+}

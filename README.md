@@ -4,6 +4,8 @@
 
 [Latest browser review and fixes](docs/BROWSER-REVIEW-2026-10-28.md): 20 engine tests and 12 browser tests, including the supplied Downloads CSV and additional edge cases.
 
+[Unchanged-reference validation and usefulness pilot](validation/README.md): a new hosted check on the original reference conversion, independently reconciled to £102,189.24; participant testing is prepared and awaits actual observations.
+
 Prepare one sales CSV for **net sales by country**, with explicit, reversible review decisions and a portable evidence bundle.
 
 The app is static React + TypeScript + Vite. CSV parsing, validation, decimal aggregation and ZIP creation run in a Web Worker. There is no application server, upload endpoint, account, database, analytics, runtime AI or API credential.
