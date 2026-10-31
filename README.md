@@ -8,6 +8,8 @@
 
 Prepare one sales CSV for **net sales by country**, with explicit, reversible review decisions and a portable evidence bundle.
 
+[FAQ: what TableReady verifies and what still needs source verification](docs/FAQ.md).
+
 The app is static React + TypeScript + Vite. CSV parsing, validation, decimal aggregation and ZIP creation run in a Web Worker. There is no application server, upload endpoint, account, database, analytics, runtime AI or API credential.
 
 ## Run and verify
