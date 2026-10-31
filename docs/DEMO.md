@@ -1,5 +1,7 @@
 # Two-minute TableReady walkthrough
 
+Shikhar will make the final submission video. Use [the recording handoff](../submission/recording-handoff.md) for a sequence that reserves time for genuine Wispr development evidence and gives the exact review decisions and expected totals. The sequence below remains the product-focused storyboard.
+
 1. **0:00–0:15 — Open.** Explain the single question: “Can I use this sales export for net sales by country?” Load the example. Show that it is a UCI sample with deliberate changes disclosed in the manifest. Confirm GBP, day-first dates and decimal-point numbers.
 2. **0:15–0:35 — Review exact changes.** Show the country whitespace issue and the exact before/after value. Select and approve the 12 formatting corrections. Undo once to demonstrate reversibility, then reapply.
 3. **0:35–0:55 — Do not invent facts.** Open missing/invalid values. Select the five affected records and enter an explicit exclusion reason, such as “Source values unavailable in the demonstration; not inferred.” Exclude them. One is a return with an unavailable price; its exclusion is explicit and logged.

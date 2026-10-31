@@ -87,4 +87,4 @@ Reference: 5,000 records, 72 returns, exact subtotal `102189.23999999999951810` 
 
 See `docs/DEMO.md` for the two-minute walkthrough and honest Wispr evidence status, and `docs/LEARNING.md` for architecture and verification lessons. Measured timings are observations from the development machine and automation, not claims about human time savings or financial impact.
 
-[Submission preparation](submission/README.md) contains the entry draft and captioned product walkthrough. Genuine Wispr evidence and personal workflow context remain required; the entry has not been submitted.
+[Submission preparation](submission/README.md) contains concise submission copy, a recording handoff, the final checklist and the automated product reference. Shikhar will produce the final demo video. Genuine Wispr evidence and personal workflow context remain required; the entry has not been submitted.

@@ -1,20 +1,24 @@
 # TableReady submission preparation
 
-Status: **draft, not submitted**. The product and its browser verification are complete. Personal workflow context, genuine Wispr evidence and a shareable final video link are still required.
+Status: **written product materials complete; not submitted**. Shikhar will make the final demo video. Personal workflow context, genuine Wispr evidence and a shareable final video link are still required.
+
+Start with [the concise submission copy](submission-copy.md), [recording handoff](recording-handoff.md) and [final checklist](final-checklist.md). The longer [entry draft](entry-draft.md) remains supporting detail. The personal/Wispr paragraph awaits the participant's factual account.
 
 The official [challenge](https://www.wemakedevs.org/wispr) and [schedule](https://www.wemakedevs.org/wispr/schedule) were checked on 31 October 2026. The listed deadline is **31 October 2026, 11:59 pm IST**. The [submission page](https://www.wemakedevs.org/wispr/submit) currently requires account sign-in; account-specific form fields have not been inspected. No entry has been sent.
 
 ## Required materials
 
-| Material                                     | Current state                                                                                                                                                                                                       |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Working project link                         | [Public TableReady app](https://tableready-codes-projects-48d92751.vercel.app); latest reviewed deployment was read back as READY on 31 October.                                                                    |
-| Demo, at most two minutes                    | Product-only recording in `assets/TableReady-product-demo.webm`; see `demo-recording.json` for measured duration and checks. This is an automated, captioned draft, without genuine Wispr interaction or voiceover. |
-| Wispr Insights usage-card screenshot         | **Awaiting the user's actual screenshot.** Do not manufacture usage counts.                                                                                                                                         |
-| Problem, intended user and Wispr explanation | [Entry draft](entry-draft.md); own-work context and actual Wispr use await the user's description.                                                                                                                  |
-| Final shareable demo URL                     | **Pending.** A local video or private GitHub file is not a judge-accessible video link.                                                                                                                             |
+| Material                                     | Current state                                                                                                                                                               |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Working project link                         | [Public TableReady app](https://tableready-codes-projects-48d92751.vercel.app); latest reviewed deployment was read back as READY on 31 October.                            |
+| Demo, at most two minutes                    | Shikhar will produce the final video. `assets/TableReady-product-demo.webm` is an 82.92-second automated product reference, without genuine Wispr interaction or voiceover. |
+| Wispr Insights usage-card screenshot         | **Awaiting the user's actual screenshot.** Do not manufacture usage counts.                                                                                                 |
+| Problem, intended user and Wispr explanation | [Entry draft](entry-draft.md); own-work context and actual Wispr use await the user's description.                                                                          |
+| Final shareable demo URL                     | **Pending.** A local video or private GitHub file is not a judge-accessible video link.                                                                                     |
 
 The [official judging page](https://www.wemakedevs.org/wispr/judges) asks for a real problem in the participant's own work, meaningful Wispr use and a functioning project with a clear demonstration. The intended sales-analysis audience is established; the participant's personal connection must be stated accurately.
+
+The submission page was rechecked at 10:51 UTC (16:21 IST) on 31 October: it still says **Sign in to submit** and exposes no entry fields. Native-app access to retrieve the usage card failed to start, so no actual card or usage count has been captured by Codex.
 
 ## Review the prepared materials
 
